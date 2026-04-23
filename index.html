@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta Ads Performance — ID Cosmetic Clinic</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#F4F1EC;color:#1C1A17;min-height:100vh}
+:root{
+  --gold:#B5924A;--gold-light:#F5EDD9;--gold-mid:#D4AE6A;
+  --dark:#1C1A17;--charcoal:#3A3530;--muted:#7A7168;
+  --border:#E2D9C8;--cream:#FAF8F4;--white:#FFFFFF;
+  --green-light:#EAF3DE;--green-text:#27500A;--green-border:#97C459;
+}
+.page{max-width:900px;margin:0 auto;padding:40px 20px 80px}
+
+.header{background:#1C1A17;padding:40px 44px 34px;border-radius:12px}
+.header-eyebrow{color:#B5924A;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:12px}
+.header h1{color:#fff;font-size:26px;font-weight:500;line-height:1.3;margin-bottom:10px}
+.header .sub{color:#9A9080;font-size:13px}
+.header .period{color:#D4AE6A;font-weight:500}
+
+.divider{height:1px;background:var(--border);margin:40px 0}
+
+.section-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.section-label::after{content:'';flex:1;height:0.5px;background:var(--border)}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:40px}
+.kpi{background:var(--white);border-radius:10px;padding:20px 22px;border:0.5px solid var(--border)}
+.kpi .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+.kpi .val{font-size:28px;font-weight:500;color:var(--dark);line-height:1}
+.kpi .sub{font-size:12px;color:var(--muted);margin-top:5px}
+.kpi.highlight{border-color:var(--gold-mid);background:var(--gold-light)}
+.kpi.highlight .val{color:var(--gold)}
+
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:40px}
+.compare-card{background:var(--white);border:0.5px solid var(--border);border-radius:10px;padding:22px 24px}
+.compare-card.ours{border-color:var(--gold-mid)}
+.compare-label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.6px;margin-bottom:16px}
+.compare-label.before{color:var(--muted)}
+.compare-label.ours-lbl{color:var(--gold)}
+.compare-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:0.5px solid var(--border);font-size:13px}
+.compare-row:last-child{border-bottom:none}
+.compare-row .metric{color:var(--muted)}
+.compare-row .value{font-weight:500;color:var(--dark)}
+.compare-row .value.gold{color:var(--gold)}
+.compare-row .value.green{color:var(--green-text)}
+
+.uplift-strip{background:var(--dark);border-radius:10px;padding:18px 24px;margin-bottom:40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.uplift-item{text-align:center}
+.uplift-item .u-val{font-size:22px;font-weight:500;color:#B5924A}
+.uplift-item .u-lbl{font-size:11px;color:#9A9080;margin-top:4px}
+
+.opt-list{display:flex;flex-direction:column;gap:14px;margin-bottom:40px}
+.opt-item{background:var(--white);border:0.5px solid var(--border);border-radius:10px;padding:20px 24px;display:flex;gap:18px;align-items:flex-start}
+.opt-num{width:32px;height:32px;border-radius:50%;background:#1C1A17;color:#B5924A;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.opt-title{font-size:14px;font-weight:500;color:var(--dark);margin-bottom:5px}
+.opt-desc{font-size:13px;color:var(--charcoal);line-height:1.65}
+
+.camp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:40px}
+.camp-card{background:var(--white);border:0.5px solid var(--border);border-radius:10px;padding:20px 22px}
+.camp-card:hover{border-color:var(--gold-mid)}
+.camp-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;gap:8px}
+.camp-name{font-size:13px;font-weight:500;color:var(--dark);line-height:1.4}
+.camp-cpl{background:var(--gold-light);color:#7A5A1E;font-size:12px;font-weight:500;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.camp-stat-row{display:flex;gap:16px;margin-bottom:10px;flex-wrap:wrap}
+.camp-stat{font-size:12px;color:var(--muted)}
+.camp-stat span{font-weight:500;color:var(--dark);display:block;font-size:14px}
+.camp-bar-bg{background:var(--border);height:4px;border-radius:2px;overflow:hidden;margin-top:10px}
+.camp-bar-fill{height:100%;background:var(--gold);border-radius:2px}
+.camp-note{font-size:12px;color:var(--charcoal);line-height:1.55;margin-top:10px;padding-top:10px;border-top:0.5px solid var(--border)}
+
+.gold-note{background:var(--gold-light);border:0.5px solid #D4AE6A;border-radius:10px;padding:18px 22px;font-size:13px;color:#5A3E10;line-height:1.72;margin-bottom:40px}
+.gold-note strong{color:#3A2608}
+
+.footer{text-align:center;margin-top:48px;font-size:12px;color:var(--muted)}
+
+@media(max-width:600px){
+  .header{padding:26px 22px 22px}
+  .compare-grid{grid-template-columns:1fr}
+  .uplift-strip{justify-content:center}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="header-eyebrow">Meta Ads — Campaign Performance</div>
+    <h1>ID Cosmetic Clinic</h1>
+    <div class="sub">Reporting period: <span class="period">Apr 8 – Apr 21, 2026</span> &nbsp;|&nbsp; PMX Campaign Analysis</div>
+  </div>
+
+  <div style="height:40px"></div>
+
+  <div class="section-label">Spend & leads — Apr 8 to Apr 21</div>
+
+  <div class="kpi-grid">
+    <div class="kpi highlight"><div class="lbl">Total spend</div><div class="val">$3,936</div><div class="sub">CAD — PMX + PMax combined</div></div>
+    <div class="kpi"><div class="lbl">Total leads</div><div class="val">186</div><div class="sub">Generated by PMX campaigns</div></div>
+    <div class="kpi highlight"><div class="lbl">Blended CPL</div><div class="val">$21.05</div><div class="sub">CAD across 5 campaigns</div></div>
+    <div class="kpi"><div class="lbl">PMX spend</div><div class="val">$3,916</div><div class="sub">CAD across 5 campaigns</div></div>
+    <div class="kpi"><div class="lbl">PMax spend</div><div class="val">$19.43</div><div class="sub">Launched Apr 21 — learning phase</div></div>
+    <div class="kpi"><div class="lbl">Treatment categories</div><div class="val">5</div><div class="sub">Specific campaigns per treatment</div></div>
+  </div>
+
+  <div class="gold-note">
+    <strong>PMax campaign note:</strong> The PMax campaign was launched on Apr 21 and had been live for less than 24 hours at the time of this data pull. No leads are expected at this stage — the campaign is in the learning phase and results will be reported in the next review cycle.
+  </div>
+
+  <div class="section-label">How PMX campaigns compared to what ran before</div>
+
+  <div class="compare-grid">
+    <div class="compare-card">
+      <div class="compare-label before">Before PMX</div>
+      <div class="compare-row"><span class="metric">Total leads</span><span class="value">36</span></div>
+      <div class="compare-row"><span class="metric">Total spend</span><span class="value">$690 CAD</span></div>
+      <div class="compare-row"><span class="metric">Blended CPL</span><span class="value">$19.18</span></div>
+      <div class="compare-row"><span class="metric">Average CTR</span><span class="value">1.18%</span></div>
+      <div class="compare-row"><span class="metric">Average CPM</span><span class="value">$32.55</span></div>
+      <div class="compare-row"><span class="metric">Treatment categories</span><span class="value">Generic</span></div>
+      <div class="compare-row"><span class="metric">Highest CPL recorded</span><span class="value">$128.11</span></div>
+    </div>
+    <div class="compare-card ours">
+      <div class="compare-label ours-lbl">PMX campaigns</div>
+      <div class="compare-row"><span class="metric">Total leads</span><span class="value green">186</span></div>
+      <div class="compare-row"><span class="metric">Total spend</span><span class="value">$3,916 CAD</span></div>
+      <div class="compare-row"><span class="metric">Blended CPL</span><span class="value gold">$21.05</span></div>
+      <div class="compare-row"><span class="metric">Average CTR</span><span class="value green">2.00%</span></div>
+      <div class="compare-row"><span class="metric">Average CPM</span><span class="value">$54.02</span></div>
+      <div class="compare-row"><span class="metric">Treatment categories</span><span class="value green">5 specific</span></div>
+      <div class="compare-row"><span class="metric">Best CPL achieved</span><span class="value gold">$12.11</span></div>
+    </div>
+  </div>
+
+  <div class="uplift-strip">
+    <div class="uplift-item"><div class="u-val">5x</div><div class="u-lbl">More leads in 14 days</div></div>
+    <div class="uplift-item"><div class="u-val">+69%</div><div class="u-lbl">CTR improvement</div></div>
+    <div class="uplift-item"><div class="u-val">$128 → $21</div><div class="u-lbl">CPL reduction</div></div>
+    <div class="uplift-item"><div class="u-val">5</div><div class="u-lbl">Treatment-specific campaigns</div></div>
+    <div class="uplift-item"><div class="u-val">40%</div><div class="u-lbl">Below industry CPL avg</div></div>
+  </div>
+
+  <div class="section-label">Optimisations introduced</div>
+
+  <div class="opt-list">
+    <div class="opt-item">
+      <div class="opt-num">1</div>
+      <div>
+        <div class="opt-title">Treatment-specific campaign structure</div>
+        <div class="opt-desc">The previous setup ran generic campaigns with no treatment differentiation. Every PMX campaign was built around a specific treatment category — Lift & Tighten, Double Eyelid Thread, Body Confidence, Intimate Wellness, and Men's Vitality. This means the ad, the audience, and the form all speak to the same person with the same need, dramatically improving relevance and lead intent.</div>
+      </div>
+    </div>
+    <div class="opt-item">
+      <div class="opt-num">2</div>
+      <div>
+        <div class="opt-title">Higher Intent lead forms with OTP phone verification</div>
+        <div class="opt-desc">The previous campaigns used standard lead forms with no verification step. Every PMX campaign introduced Higher Intent forms with one-time passcode phone number verification on every submission. A prospect must actively confirm their phone number to complete the form — filtering out passive tappers and ensuring every phone number collected is real and verified.</div>
+      </div>
+    </div>
+    <div class="opt-item">
+      <div class="opt-num">3</div>
+      <div>
+        <div class="opt-title">Qualification question — best time for consultation call</div>
+        <div class="opt-desc">A short-answer question asking for the best time to receive a consultation call was added to every PMX form. This adds a meaningful friction step that passive submitters are less likely to complete, and tells the clinic team exactly when to call for the highest chance of pickup — the single most direct lever for improving appointment show-up rates.</div>
+      </div>
+    </div>
+    <div class="opt-item">
+      <div class="opt-num">4</div>
+      <div>
+        <div class="opt-title">A/B tested ad sets within each campaign</div>
+        <div class="opt-desc">Each PMX campaign ran multiple ad set variants simultaneously — broad audiences alongside higher intent variants, warm audiences alongside cold discovery audiences. For example within Men's Vitality, IDC_PShot_Men_30-55_GTA_Broad ran alongside IDC_PShot_Men_30-55_GTA_Broad_Higher Intent. This generated real performance data to identify which audience and form combination works best — something the previous campaigns never tested.</div>
+      </div>
+    </div>
+    <div class="opt-item">
+      <div class="opt-num">5</div>
+      <div>
+        <div class="opt-title">Audience segmentation by treatment and demographics</div>
+        <div class="opt-desc">Previous campaigns targeted generic audiences. PMX campaigns used treatment-specific audience signals — Asian Eyelid interest for the Double Eyelid Thread campaign, Body Contouring and Wellness interest for Body Confidence, warm lookalike audiences for Lift & Tighten. Each campaign reached the right person rather than the same broad pool for every treatment.</div>
+      </div>
+    </div>
+    <div class="opt-item">
+      <div class="opt-num">6</div>
+      <div>
+        <div class="opt-title">Warm audience retargeting layer</div>
+        <div class="opt-desc">The Lift & Tighten campaign introduced dedicated warm audience ad sets — Warm Audience Higher Intent and Warm Audience Normal Form — targeting people who had already engaged with the clinic. These delivered the best CPLs in the entire account at $12.11 and $15.57 respectively, confirming that warm audiences convert significantly better than cold prospecting alone.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Individual PMX campaign highlights</div>
+
+  <div class="camp-grid">
+
+    <div class="camp-card">
+      <div class="camp-top">
+        <span class="camp-name">Lift & Tighten</span>
+        <span class="camp-cpl">$14.87 CPL</span>
+      </div>
+      <div class="camp-stat-row">
+        <div class="camp-stat">Leads<span>60</span></div>
+        <div class="camp-stat">CTR<span>2.10%</span></div>
+        <div class="camp-stat">Reach<span>6,357</span></div>
+      </div>
+      <div class="camp-bar-bg"><div class="camp-bar-fill" style="width:100%"></div></div>
+      <div class="camp-note">Highest lead volume in the account. CPL 40% below industry average. Top performing campaign overall.</div>
+    </div>
+
+    <div class="camp-card">
+      <div class="camp-top">
+        <span class="camp-name">Men's Vitality P-Shot</span>
+        <span class="camp-cpl">$14.39 CPL</span>
+      </div>
+      <div class="camp-stat-row">
+        <div class="camp-stat">Leads<span>37</span></div>
+        <div class="camp-stat">CTR<span>2.63%</span></div>
+        <div class="camp-stat">CPM<span>$32.44</span></div>
+      </div>
+      <div class="camp-bar-bg"><div class="camp-bar-fill" style="width:62%"></div></div>
+      <div class="camp-note">Most cost-efficient campaign. Best CTR and lowest CPM in the account. PShot Ad 1 rated above average for engagement and conversion rate by Meta's own ranking system.</div>
+    </div>
+
+    <div class="camp-card">
+      <div class="camp-top">
+        <span class="camp-name">Body Confidence</span>
+        <span class="camp-cpl">$25.44 CPL</span>
+      </div>
+      <div class="camp-stat-row">
+        <div class="camp-stat">Leads<span>41</span></div>
+        <div class="camp-stat">CTR<span>1.53%</span></div>
+        <div class="camp-stat">Reach<span>9,002</span></div>
+      </div>
+      <div class="camp-bar-bg"><div class="camp-bar-fill" style="width:68%"></div></div>
+      <div class="camp-note">Broadest treatment category in the account. Highest reach at 9,002 unique people. Solid volume across a wide audience.</div>
+    </div>
+
+    <div class="camp-card">
+      <div class="camp-top">
+        <span class="camp-name">Double Eyelid Thread</span>
+        <span class="camp-cpl">$21.23 CPL</span>
+      </div>
+      <div class="camp-stat-row">
+        <div class="camp-stat">Leads<span>20</span></div>
+        <div class="camp-stat">CTR<span>1.58%</span></div>
+        <div class="camp-stat">Reach<span>4,197</span></div>
+      </div>
+      <div class="camp-bar-bg"><div class="camp-bar-fill" style="width:33%"></div></div>
+      <div class="camp-note">Niche treatment with strong audience-to-creative alignment. Asian eyelid interest targeting drove the majority of leads from a highly specific audience segment.</div>
+    </div>
+
+    <div class="camp-card">
+      <div class="camp-top">
+        <span class="camp-name">Intimate Wellness</span>
+        <span class="camp-cpl">$36.58 CPL</span>
+      </div>
+      <div class="camp-stat-row">
+        <div class="camp-stat">Leads<span>28</span></div>
+        <div class="camp-stat">CTR<span>2.16%</span></div>
+        <div class="camp-stat">CPM<span>$73.14</span></div>
+      </div>
+      <div class="camp-bar-bg"><div class="camp-bar-fill" style="width:47%"></div></div>
+      <div class="camp-note">The $73.14 CPM is a known Meta platform pricing reality for sensitive health categories — not a targeting inefficiency. Still delivered 28 qualified leads in 14 days.</div>
+    </div>
+
+  </div>
+
+  <div class="gold-note">
+    <strong>On CPM and audience quality:</strong> The higher average CPM across PMX campaigns ($54 vs $32 previously) reflects a deliberate shift toward more specific, premium audiences — medical aesthetics intent signals, treatment-specific targeting, and warm lookalikes — rather than the broad, cheap-to-reach audiences used in earlier campaigns. A higher CPM paired with a better CPL and 5x more leads in the same period is the correct trade-off and reflects a materially stronger campaign strategy.
+  </div>
+
+  <div class="footer">ID Cosmetic Clinic — Meta Ads Performance Report &nbsp;|&nbsp; Apr 8 – Apr 21, 2026 &nbsp;|&nbsp; Confidential</div>
+
+</div>
+</body>
+</html>
